@@ -1,0 +1,36 @@
+Pipflips | Privacy and monitoring
+
+Installation registers one local plugin and installs a listener. It grants no
+workspace access. Selecting a project remembers its path. Allow monitoring
+writes five project-local groups in .codex\hooks.json as needed and records
+a grant for that exact folder. Codex controls project and hook trust separately.
+Review changes before sharing project files with anyone else.
+
+UserPromptSubmit, PreModelRequest, PostModelRequest, Stop and Interrupt run
+%USERPROFILE%\pipflips-bridge-1\node.exe with listener.cjs in the same folder.
+For spaces, Unicode and other special characters, the command uses Windows
+PowerShell without a profile to resolve USERPROFILE and run the same files.
+It passes the hook input to the listener. Other profiles use absolute paths.
+No global hooks are installed. Codex can send a raw
+hook payload that contains sensitive context. During an active collection
+window the listener parses it in memory and checks the folder and event.
+It ignores hooks without a nonempty transcript_path to filter background
+starts. It never opens or stores that path. Tasks without a transcript
+path, including some temporary sessions, will not trigger play. Pipflips
+retains only timing, event type, a continuation flag, event order, local
+collection metadata and keyed digests for the workspace and session/turn.
+No prompt, transcript, code, response or raw session/turn ID is saved by
+Pipflips. CLI tasks in the same folder can count. Background activity may
+be mistaken for work. Long gaps or missed hooks may pause play early.
+
+%LOCALAPPDATA%\Pipflips holds game saves and statistics, tutorial progress,
+selected game, folder preference, grant, setup marker and local event database.
+The journal rotates at 10,000 events or when a new collection period starts.
+Closing all tabs stops collection within 90 seconds. Closing does not revoke
+permission or erase stored events. Change folders or Disconnect to revoke and
+clear the current journal. Trusted hooks may still start the listener, which
+exits without recording activity when there is no valid grant and lease.
+
+Pipflips sends no analytics or game data to an external service. Codex itself
+handles chats, plugin use and host settings under its own policies. Local
+files are accessible to your Windows account. See RECOVERY.txt for removal.

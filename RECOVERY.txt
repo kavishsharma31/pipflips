@@ -1,0 +1,67 @@
+Pipflips | Removal and recovery
+
+Keep this extracted version. Quit Desktop fully and end CLI tasks first.
+Double-click Uninstall Pipflips.cmd. It removes the selected folder's five unchanged
+Pipflips hook groups, unregisters the plugin and marketplace through Codex,
+and removes the verified marketplace and listener files. It preserves other
+hooks, Codex settings and local data including any monitoring grant.
+Pipflips keeps no folder history. If you switched folders or disconnected,
+also pass each previously authorized folder as a quoted absolute path in
+Command Prompt. You can run this again after removal.
+  "Uninstall Pipflips.cmd" "C:\Projects\Example Project" "C:\Projects\Second Project"
+If a folder moved, supply its current path. If the saved selection is missing,
+disconnect in the app before removing. Review any modified groups by hand.
+Remove only commands for pipflips-bridge-1/listener.cjs. Never accept or
+edit Codex trust records as part of removal.
+
+To revoke before removal, note the path, Disconnect and pass that folder to
+Uninstall Pipflips.cmd. For a full reset, after removing the plugin, back up and then
+delete only %LOCALAPPDATA%\Pipflips. This erases saves and permissions.
+Otherwise reinstalling can restore your saved permission. Review hooks
+again after reinstalling. Keep backups private.
+
+Upgrading from Beta 3 or RC1
+Back up %LOCALAPPDATA%\Pipflips, your project hooks and Codex config first.
+Keep your old kit. Run Install Pipflips.cmd from a new RC2 extraction on the
+same account. Setup recognizes exact prior packages and retains replaced
+folders with a .previous- suffix. It refreshes the same plugin registration.
+It does not grant monitoring or change project hooks. Restart Desktop after
+installing. For other versions use the original uninstaller first.
+
+Timeout or interrupted registration
+RC1 could stall on a remote catalog query before changing any files. Do not
+uninstall or delete saves to clear a timeout. RC2 names the failed command.
+Check the version in Codex Plugins. If the CLI is available, inspect
+  codex plugin marketplace list --json
+  codex plugin list --marketplace pipflips-local --json
+If the source points to %LOCALAPPDATA%\Pipflips-Marketplace and no other
+registration conflicts, quit Codex and retry the same verified RC2 kit.
+If setup reports changed files, preserve all copies and stop for review.
+Do not restore the whole config, change hook trust or run two registrations.
+For rollback after successful installation, remove RC2 using its own kit,
+then install the previous verified kit and review project hooks again.
+
+Missing plugin or tools
+Use the same Windows account and Codex profile for setup and Desktop. Look for
+Pipflips in Plugins. Restart Desktop fully, then submit
+only the selected @pipflips mention in a fresh local chat. If the native app
+is unavailable, stop and report the failure. Do not start a browser server.
+A managed profile can restrict local plugins.
+Do not override host policies. Report your Codex version and the step that
+failed. Do not send settings, game saves, activity data or private paths.
+
+Stuck on setup
+Keep Desktop in front when choosing the folder. Check the exact folder and
+review the five commands in Settings > Hooks. Fully quit and reopen Desktop,
+then start a new task there. If the tab cannot reconnect, reopen Pipflips.
+If hook definitions conflict, stop and review them before trying again.
+
+Interrupted installation or update
+Make a private copy of %LOCALAPPDATA%\Pipflips, the project's hooks.json and
+your current Codex config.toml before repair. Extract the exact same ZIP
+again and run Install Pipflips.cmd. It checks %LOCALAPPDATA%\Pipflips-Marketplace
+and %USERPROFILE%\pipflips-bridge-1 before reusing them. For changed or
+unrecognized files, stop and compare against a known good copy. Do not
+overwrite a newer config or replace the entire hooks file. For unsupported older
+versions use the original uninstaller before changing versions. An earlier pre-beta profile
+needs a separate guarded migration. Do not install both registrations.
